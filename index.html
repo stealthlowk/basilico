@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASÍLICO — LA PIZZERÍA | L'Arte della Buona Pizza! | San Juan de Los Morros</title>
+    <meta name="description" content="Basílico La Pizzería en Av. Sendrea, San Juan de Los Morros, Guárico. Pizzas gourmet y tradicionales al estilo napolitano, detalle de pesto, consumo en el lugar, retiros y delivery.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond, Montserrat, Josefin Sans & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Josefin+Sans:wght@600;700&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Configuración de Paleta Oficial Basílico: Blanco Hueso, Verde Albahaca y Rojo Italiano -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Montserrat"', '"Josefin Sans"', 'sans-serif'],
+                        geo: ['"Josefin Sans"', '"Montserrat"', 'sans-serif'],
+                        editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        basil: {
+                            DEFAULT: '#143D29',
+                            deep: '#0D291B',
+                            bright: '#1E5B3D',
+                            soft: '#E4EFE8',
+                            leaf: '#4E8F68'
+                        },
+                        pomodoro: {
+                            DEFAULT: '#B92B27',
+                            bright: '#D13530',
+                            dark: '#8C1D1A',
+                            soft: '#FCEAEA'
+                        },
+                        bone: {
+                            DEFAULT: '#F5F2EB',
+                            deep: '#EAE4D7',
+                            light: '#FAF8F4'
+                        },
+                        ink: {
+                            DEFAULT: '#121513',
+                            muted: '#4F5952',
+                            border: '#DDD6C7'
+                        },
+                        whatsapp: {
+                            DEFAULT: '#25D366',
+                            dark: '#1EBE5D'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Barra de desplazamiento minimalista en blanco hueso y verde albahaca */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F2EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #143D29;
+            border-radius: 9999px;
+        }
+
+        /* Tipografía de títulos geométricos y subtítulos */
+        .basil-title {
+            font-family: 'Montserrat', 'Josefin Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .basil-subtitle {
+            font-family: 'Josefin Sans', 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+        }
+
+        .italian-motto {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            letter-spacing: 0.03em;
+        }
+
+        /* Animación de cinta horizontal continua sin saltos de línea */
+        @keyframes marqueeLeft {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee-left {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            width: max-content;
+            animation: marqueeLeft 34s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-marquee-left {
+            animation-play-state: paused;
+        }
+
+        /* Sombra suave para mantener alto contraste del texto sobre el fondo del Hero */
+        .hero-text-contrast {
+            text-shadow: 0 2px 16px rgba(245, 242, 235, 0.96), 0 0 6px rgba(250, 248, 244, 0.92);
+        }
+    </style>
+</head>
+<body class="bg-bone text-ink font-sans antialiased selection:bg-basil selection:text-bone-light overflow-x-hidden">
+
+    <!-- CONFIGURACIÓN DE CONTACTO OFICIAL BASÍLICO LA PIZZERÍA -->
+    <script>
+        const WHATSAPP_BASILICO = "584141479593";
+    </script>
+
+    <!-- 1. HEADER FLOTANTE EN CÁPSULA Y BARRA DINÁMICA ALINEADA AL MISMO ANCHO -->
+    <header class="fixed top-0 inset-x-0 z-40 pt-3 sm:pt-4 transition-all pointer-events-none">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pointer-events-auto">
+            <!-- Barra principal estilo cápsula en verde albahaca profundo con acento rojo italiano -->
+            <div class="bg-basil-deep/95 backdrop-blur-md text-bone-light rounded-2xl border border-basil-leaf/35 border-b-2 border-b-pomodoro shadow-xl px-4 sm:px-6">
+                <div class="flex items-center justify-between h-14 sm:h-16 gap-4">
+                    <!-- Identidad de marca: únicamente "BASÍLICO" -->
+                    <a href="#inicio" class="flex items-center gap-3 shrink-0 group">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full bg-bone-light text-basil flex items-center justify-center shadow-sm border-2 border-pomodoro group-hover:scale-105 transition-transform">
+                            <span class="basil-title text-sm sm:text-base font-extrabold tracking-normal">B</span>
+                        </div>
+                        <span class="basil-title text-lg sm:text-xl font-extrabold text-bone-light tracking-[0.14em] whitespace-nowrap">
+                            BASÍLICO
+                        </span>
+                    </a>
+
+                    <!-- Enlaces de navegación centrados -->
+                    <nav class="hidden md:flex items-center gap-1 bg-basil/75 border border-basil-leaf/25 rounded-full px-2 py-1 text-[11px] font-bold uppercase tracking-widest text-bone-light/90 shrink-0">
+                        <a href="#especialidades" class="px-4 py-1.5 rounded-full hover:bg-bone-light hover:text-basil transition-colors">ESPECIALIDADES</a>
+                        <a href="#resenas" class="px-4 py-1.5 rounded-full hover:bg-bone-light hover:text-basil transition-colors">RESEÑAS</a>
+                        <a href="#ubicacion" class="px-4 py-1.5 rounded-full hover:bg-bone-light hover:text-basil transition-colors">UBICACIÓN</a>
+                    </nav>
+
+                    <!-- Botón de pedido y menú móvil -->
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <a
+                            id="nav-whatsapp-btn"
+                            href="https://wa.me/584141479593?text=Hola%20Bas%C3%ADlico%2C%20quisiera%20hacer%20un%20pedido"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="hidden sm:inline-flex items-center justify-center gap-2 bg-pomodoro hover:bg-pomodoro-bright text-white basil-title text-xs font-bold px-5 py-2.5 rounded-full transition-all shadow-sm hover:-translate-y-0.5">
+                            <span>PEDIR AHORA</span>
+                        </a>
+
+                        <button
+                            type="button"
+                            id="mobile-menu-btn"
+                            aria-label="Abrir menú de navegación"
+                            aria-expanded="false"
+                            class="md:hidden p-2 rounded-xl bg-basil text-bone-light border border-basil-leaf/40 hover:bg-basil-bright transition-colors">
+                            <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="4" y1="6" x2="20" y2="6"/>
+                                <line x1="4" y1="12" x2="20" y2="12"/>
+                                <line x1="4" y1="18" x2="20" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra dinámica animada con exactamente el mismo ancho máximo y alineación que la cabecera flotante -->
+            <div class="mt-1.5 bg-basil/95 backdrop-blur-md text-bone-light border border-basil-leaf/35 rounded-xl overflow-hidden py-1.5 marquee-wrapper select-none shadow-md" aria-hidden="true">
+                <div class="animate-marquee-left items-center">
+                    <!-- Pista 1 -->
+                    <div class="flex flex-row flex-nowrap items-center gap-5 px-4 basil-title text-[10px] font-bold tracking-[0.18em] whitespace-nowrap shrink-0">
+                        <span class="inline-flex items-center gap-2 text-bone-light">
+                            <span class="w-1.5 h-1.5 rounded-full bg-pomodoro-bright inline-block shrink-0"></span>
+                            PIZZAS GOURMET
+                        </span>
+                        <span class="text-basil-leaf">•</span>
+                        <span>PIZZAS TRADICIONALES</span>
+                        <span class="text-basil-leaf">•</span>
+                        <span class="text-bone-light">DETALLE DE PESTO</span>
+                        <span class="text-basil-leaf">•</span>
+                        <span>CONSUMO EN EL LUGAR</span>
+                        <span class="text-basil-leaf">•</span>
+                        <span>RETIROS EN LA PUERTA</span>
+                        <span class="text-basil-leaf">•</span>
+                        <span class="text-pomodoro-bright">DELIVERY</span>
+                        <span class="text-basil-leaf">•</span>
+                        <span>SAN JUAN DE LOS MORROS</span>
+                        <span class="text-basil-leaf">•</span>
+                    </div>
+                    <!-- Pista 2 duplicada para bucle continuo sin cortes -->
+                    <div class="flex flex-row flex-nowrap items-center gap-5 px-4 basil-title text-[10px] font-bold tracking-[0.18em] whitespace-nowrap shrink-0">
+                        <span class="inline-flex items-center gap-2 text-bone-light">
+                            <span class="w-1.5 h-1.5 rounded-full bg-pomodoro-bright inline-block shrink-0"></span>
+                            PIZZAS GOURMET
+                        </span>
+                        <span class="text-basil-leaf">•</span>
+                        <span>PIZZAS TRADICIONALES</span>
+                        <span class="text-basil-leaf">•</span>
+                        <span class="text-bone-light">DETALLE DE PESTO</span>
+                        <span class="text-basil-leaf">•</span>
+                        <span>CONSUMO EN EL LUGAR</span>
+                        <span class="text-basil-leaf">•</span>
+                        <span>RETIROS EN LA PUERTA</span>
+                        <span class="text-basil-leaf">•</span>
+                        <span class="text-pomodoro-bright">DELIVERY</span>
+                        <span class="text-basil-leaf">•</span>
+                        <span>SAN JUAN DE LOS MORROS</span>
+                        <span class="text-basil-leaf">•</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menú desplegable para dispositivos móviles -->
+            <div id="mobile-menu" class="hidden md:hidden mt-2 bg-bone-light border border-ink-border rounded-2xl px-4 pt-2.5 pb-4 space-y-1.5 shadow-2xl">
+                <a href="#especialidades" class="mobile-link block px-4 py-2.5 rounded-xl text-ink hover:bg-bone-deep font-bold text-xs uppercase tracking-widest">ESPECIALIDADES</a>
+                <a href="#resenas" class="mobile-link block px-4 py-2.5 rounded-xl text-ink hover:bg-bone-deep font-bold text-xs uppercase tracking-widest">RESEÑAS</a>
+                <a href="#ubicacion" class="mobile-link block px-4 py-2.5 rounded-xl text-ink hover:bg-bone-deep font-bold text-xs uppercase tracking-widest">UBICACIÓN</a>
+                <div class="pt-2">
+                    <a
+                        id="mobile-whatsapp-btn"
+                        href="https://wa.me/584141479593?text=Hola%20Bas%C3%ADlico%2C%20quisiera%20hacer%20un%20pedido"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mobile-link block text-center bg-pomodoro text-white basil-title font-bold py-3 rounded-xl text-xs">
+                        PEDIR POR WHATSAPP
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION EDITORIAL CON LEMA PRINCIPAL "L'ARTE DELLA BUONA PIZZA!" -->
+    <section id="inicio" class="relative pt-36 pb-16 sm:pt-44 sm:pb-24 bg-bone border-b border-ink-border overflow-hidden">
+        <!-- Fotografía de fondo con velo suave en blanco hueso para mantener legibilidad -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <img
+                src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1920&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/F5F2EB/143D29?text=BASILICO';"
+                alt="Pizza artesanal recién horneada con albahaca fresca en Basílico"
+                class="w-full h-full object-cover object-center opacity-35">
+            <div class="absolute inset-0 bg-gradient-to-r from-bone/92 via-bone/80 to-bone/65"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Columna Izquierda: Lema Principal y Llamados a la Acción -->
+                <div class="lg:col-span-7 text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bone-light/95 border border-basil/25 text-basil basil-subtitle text-[10px] sm:text-xs font-bold mb-4 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-pomodoro"></span>
+                        <span>SAN JUAN DE LOS MORROS • AV. SENDREA</span>
+                    </div>
+
+                    <p class="italian-motto italic text-2xl sm:text-3xl font-bold text-pomodoro mb-2 hero-text-contrast">
+                        L'ARTE DELLA BUONA PIZZA!
+                    </p>
+
+                    <h1 class="basil-title text-3xl sm:text-5xl lg:text-[3.1rem] font-extrabold text-ink leading-[1.13] mb-6 hero-text-contrast">
+                        PIZZAS GOURMET Y TRADICIONALES CON AUTÉNTICO SABOR ITALIANO.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-ink font-medium leading-relaxed max-w-xl mb-8 hero-text-contrast">
+                        En <strong class="font-bold text-basil">Basílico</strong> horneamos cada pizza al momento con ingredientes frescos, el toque especial del pesto y la calidez de un restaurante napolitano para disfrutar en sala, retirar o pedir a domicilio.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-9">
+                        <a
+                            id="hero-whatsapp-btn"
+                            href="https://wa.me/584141479593?text=Hola%20Bas%C3%ADlico%2C%20quisiera%20hacer%20un%20pedido"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold px-7 py-4 rounded-xl shadow-md transition-all hover:-translate-y-0.5 text-xs sm:text-sm">
+                            <svg width="20" height="20" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>PEDIR POR WHATSAPP</span>
+                        </a>
+
+                        <a
+                            href="#especialidades"
+                            class="inline-flex items-center justify-center gap-2 bg-bone-light/95 hover:bg-bone-light text-basil border-2 border-basil basil-title font-bold px-7 py-4 rounded-xl transition-all hover:-translate-y-0.5 text-xs sm:text-sm shadow-sm">
+                            <span>VER ESPECIALIDADES</span>
+                        </a>
+                    </div>
+
+                    <!-- Barra de Modalidades en Blanco Hueso y Verde Albahaca -->
+                    <div class="grid grid-cols-3 gap-3 pt-6 border-t border-basil/20">
+                        <div>
+                            <span class="block basil-title text-xs font-bold text-basil">EN EL LUGAR</span>
+                            <span class="block text-xs text-ink-muted font-medium mt-1">Mesa y buen ambiente</span>
+                        </div>
+                        <div>
+                            <span class="block basil-title text-xs font-bold text-basil">RETIROS</span>
+                            <span class="block text-xs text-ink-muted font-medium mt-1">Retiro en la puerta</span>
+                        </div>
+                        <div>
+                            <span class="block basil-title text-xs font-bold text-pomodoro">DELIVERY</span>
+                            <span class="block text-xs text-ink-muted font-medium mt-1">San Juan de Los Morros</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Ventanilla Visual con el Lema Principal y Valoración -->
+                <div class="lg:col-span-5">
+                    <div class="bg-bone-light p-3 rounded-3xl border-2 border-basil/20 shadow-2xl">
+                        <div class="aspect-[4/4.3] rounded-2xl overflow-hidden relative bg-bone-deep">
+                            <img
+                                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x900/143D29/F5F2EB?text=L+ARTE+DELLA+BUONA+PIZZA';"
+                                alt="Pizza artesanal con pesto, queso y albahaca en Basílico"
+                                class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-basil-deep/95 via-basil/35 to-transparent"></div>
+                            <div class="absolute bottom-5 left-5 right-5 text-bone-light">
+                                <div class="flex items-center justify-between gap-2 mb-2.5">
+                                    <span class="px-3 py-1 rounded-full bg-bone-light text-basil basil-title text-[10px] font-extrabold">
+                                        BASÍLICO
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-full bg-pomodoro text-white basil-title text-[10px] font-bold">
+                                        ★ 4,8
+                                    </span>
+                                </div>
+                                <p class="italian-motto italic text-xl sm:text-2xl font-bold leading-tight text-bone-light">
+                                    "L'Arte della Buona Pizza!"
+                                </p>
+                                <p class="text-xs text-bone-light/90 mt-1.5 font-medium">
+                                    Un po' di pizza e tutto passa! • Av. Sendrea, Guárico
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECCIÓN DE ESPECIALIDADES / CARTA DESTACADA -->
+    <section id="especialidades" class="py-16 sm:py-24 bg-bone-light border-b border-ink-border scroll-mt-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="basil-subtitle text-xs font-bold text-pomodoro block mb-2">L'ARTE DELLA BUONA PIZZA!</span>
+                    <h2 class="basil-title text-2xl sm:text-4xl font-extrabold text-basil">NUESTRAS ESPECIALIDADES</h2>
+                </div>
+                <p class="text-ink-muted text-sm sm:text-base max-w-md">
+                    Combinaciones gourmet con el toque del pesto, pizzas tradicionales al estilo napolitano y opciones pensadas para compartir.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Tarjeta 1: PIZZAS GOURMET -->
+                <article class="bg-bone rounded-3xl overflow-hidden border border-ink-border hover:border-basil transition-all flex flex-col shadow-sm group">
+                    <div class="aspect-[16/10] overflow-hidden bg-bone-deep relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/143D29/F5F2EB?text=PIZZAS+GOURMET';"
+                            alt="Pizza gourmet artesanal con salsa pesto y queso en Basílico"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-basil text-bone-light basil-title text-[10px] font-bold">
+                            GOURMET &amp; PESTO
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-bone-light">
+                        <div>
+                            <h3 class="basil-title text-lg sm:text-xl font-extrabold text-basil mb-2">PIZZAS GOURMET</h3>
+                            <p class="text-ink-muted text-sm leading-relaxed">
+                                Creaciones especiales de la casa donde destaca el sabor aromático del pesto, ingredientes seleccionados y contrastes que elevan cada porción.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2: PIZZAS TRADICIONALES -->
+                <article class="bg-bone rounded-3xl overflow-hidden border border-ink-border hover:border-pomodoro transition-all flex flex-col shadow-sm group">
+                    <div class="aspect-[16/10] overflow-hidden bg-bone-deep relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/B92B27/FAF8F4?text=PIZZAS+TRADICIONALES';"
+                            alt="Pizza tradicional napolitana con tomate y albahaca"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-pomodoro text-white basil-title text-[10px] font-bold">
+                            CLÁSICOS ITALIANOS
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-bone-light">
+                        <div>
+                            <h3 class="basil-title text-lg sm:text-xl font-extrabold text-basil mb-2">PIZZAS TRADICIONALES</h3>
+                            <p class="text-ink-muted text-sm leading-relaxed">
+                                Recetas clásicas al estilo italiano con masa cuidada, buena cocción y sabores familiares que nunca fallan.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3: HORNO & ANTOJOS -->
+                <article class="bg-bone rounded-3xl overflow-hidden border border-ink-border hover:border-basil transition-all flex flex-col shadow-sm group">
+                    <div class="aspect-[16/10] overflow-hidden bg-bone-deep relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/143D29/F5F2EB?text=HORNO+%26+ANTOJOS';"
+                            alt="Horneado artesanal y especialidades calientes en Basílico"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-basil text-bone-light basil-title text-[10px] font-bold">
+                            RECIÉN HORNEADO
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-bone-light">
+                        <div>
+                            <h3 class="basil-title text-lg sm:text-xl font-extrabold text-basil mb-2">HORNO &amp; ANTOJOS</h3>
+                            <p class="text-ink-muted text-sm leading-relaxed">
+                                Preparaciones recién salidas del horno con tiempos ágiles, ideales para acompañar tu pizza o resolver un antojo de día o de noche.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 4: EXPERIENCIA EN SALA & DELIVERY -->
+                <article class="bg-bone rounded-3xl overflow-hidden border border-ink-border hover:border-pomodoro transition-all flex flex-col shadow-sm group">
+                    <div class="aspect-[16/10] overflow-hidden bg-bone-deep relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/B92B27/FAF8F4?text=SALA+%26+DELIVERY';"
+                            alt="Ambiente acogedor y servicio de mesa en Basílico"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-pomodoro text-white basil-title text-[10px] font-bold">
+                            SALA, RETIRO &amp; DELIVERY
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-bone-light">
+                        <div>
+                            <h3 class="basil-title text-lg sm:text-xl font-extrabold text-basil mb-2">EXPERIENCIA EN SALA &amp; DELIVERY</h3>
+                            <p class="text-ink-muted text-sm leading-relaxed">
+                                Disfruta en nuestro local en la Av. Sendrea, pasa retirando en la puerta o pide entrega a domicilio todos los días hasta las 11:00 p.m.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SECCIÓN RESEÑAS VERIFICADAS DE CLIENTES -->
+    <section id="resenas" class="py-16 sm:py-24 bg-bone border-b border-ink-border scroll-mt-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="basil-subtitle text-xs font-bold text-pomodoro block mb-2">OPINIONES EN GOOGLE MAPS</span>
+                    <h2 class="basil-title text-2xl sm:text-4xl font-extrabold text-basil">RESEÑAS DE CLIENTES</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="px-4 py-2 rounded-full bg-bone-light border border-ink-border basil-title text-xs font-extrabold text-basil">
+                        ★ 4,8 / 5 EN GOOGLE MAPS
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Reseña 1: Bárbara Calderón -->
+                <div class="bg-bone-light rounded-3xl p-6 border border-ink-border flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="text-pomodoro text-sm font-bold mb-3">★★★★★</div>
+                        <p class="text-ink-muted text-sm leading-relaxed italic">
+                            "La pizza es riquísima, el tiempo de espera no es largo, y el detalle del pesto con la pizza es simplemente exquisito."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-ink-border">
+                        <p class="basil-title font-bold text-basil text-xs">BÁRBARA CALDERÓN</p>
+                        <p class="text-[11px] text-ink-muted mt-0.5">Local Guide • San Juan de Los Morros</p>
+                    </div>
+                </div>
+
+                <!-- Reseña 2: Silene Sabrina Silva Malvacia -->
+                <div class="bg-bone-light rounded-3xl p-6 border border-ink-border flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="text-pomodoro text-sm font-bold mb-3">★★★★★</div>
+                        <p class="text-ink-muted text-sm leading-relaxed italic">
+                            "La comida estuvo muy rica, la verdad es que estaba buscando otro restaurante, me perdí y lo encontré; ellos me salvaron y me enamoré del lugar."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-ink-border">
+                        <p class="basil-title font-bold text-basil text-xs">SILENE SABRINA SILVA MALVACIA</p>
+                        <p class="text-[11px] text-ink-muted mt-0.5">Reseña verificada en Google Maps</p>
+                    </div>
+                </div>
+
+                <!-- Reseña 3: Sebastian Venegas -->
+                <div class="bg-bone-light rounded-3xl p-6 border border-ink-border flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="text-pomodoro text-sm font-bold mb-3">★★★★★</div>
+                        <p class="text-ink-muted text-sm leading-relaxed italic">
+                            "Es una gran opción en cuanto a pizza con un auténtico estilo italiano."
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-ink-border">
+                        <p class="basil-title font-bold text-basil text-xs">SEBASTIAN VENEGAS</p>
+                        <p class="text-[11px] text-ink-muted mt-0.5">Local Guide • San Juan de Los Morros</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECCIÓN UBICACIÓN, HORARIO Y CONTACTO DIRECTO -->
+    <section id="ubicacion" class="py-16 sm:py-24 bg-bone-light scroll-mt-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+                <span class="basil-subtitle text-xs font-bold text-pomodoro block mb-2">SAN JUAN DE LOS MORROS • GUÁRICO</span>
+                <h2 class="basil-title text-2xl sm:text-4xl font-extrabold text-basil mb-3">UBICACIÓN Y HORARIO</h2>
+                <p class="text-ink-muted text-sm sm:text-base">
+                    Visítanos en la Av. Sendrea o escríbenos directamente por WhatsApp para pedidos a domicilio, retiros o consultas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+                <!-- Tarjeta de Información, Horario y Botones -->
+                <div class="lg:col-span-5 bg-bone rounded-3xl p-6 sm:p-8 border border-ink-border hover:border-basil transition-all shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-basil text-bone-light basil-title text-[10px] font-bold">
+                                BASÍLICO
+                            </span>
+                            <span class="text-xs font-bold text-pomodoro">★ 4,8 (9 reseñas)</span>
+                        </div>
+
+                        <h3 class="basil-title text-2xl font-extrabold text-basil mb-2">
+                            AV. SENDREA
+                        </h3>
+                        <p class="text-xs font-semibold text-ink-muted mb-6">
+                            Consumo en el lugar • Retiros en la puerta • Entrega a domicilio
+                        </p>
+
+                        <div class="space-y-5">
+                            <!-- Dirección -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-bone-light text-basil flex items-center justify-center shrink-0 mt-0.5 border border-ink-border">
+                                    <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="basil-title text-xs font-bold text-basil">DIRECCIÓN</h4>
+                                    <p class="text-ink-muted text-sm mt-0.5 leading-relaxed">
+                                        WJ5R+QP7 a pocos metros del Banco Bicentenario, Av. Sendrea, San Juan de Los Morros 2301, Guárico
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Horario Oficial -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-basil text-bone-light flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                </div>
+                                <div class="w-full">
+                                    <h4 class="basil-title text-xs font-bold text-basil">HORARIO OFICIAL</h4>
+                                    <div class="mt-2 bg-bone-light p-3.5 rounded-2xl border border-ink-border space-y-1.5 text-xs sm:text-sm">
+                                        <div class="flex justify-between gap-2">
+                                            <span class="text-ink-muted">Lunes a Domingos:</span>
+                                            <span class="font-bold text-basil">11:00 a.m. – 11:00 p.m.</span>
+                                        </div>
+                                        <div class="flex justify-between gap-2 pt-1 border-t border-ink-border">
+                                            <span class="text-ink-muted">Servicio:</span>
+                                            <span class="font-bold text-pomodoro">Abierto todos los días</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teléfono y WhatsApp -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-bone-light text-pomodoro flex items-center justify-center shrink-0 mt-0.5 border border-ink-border">
+                                    <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="basil-title text-xs font-bold text-basil">TELÉFONO Y WHATSAPP</h4>
+                                    <a href="tel:+584141479593" class="inline-block text-ink hover:text-basil font-bold text-base mt-1 transition-colors">
+                                        +58 414-1479593
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Pedido y Mapa -->
+                    <div class="mt-6 pt-5 border-t border-ink-border space-y-2.5">
+                        <a
+                            id="location-whatsapp-btn"
+                            href="https://wa.me/584141479593?text=Hola%20Bas%C3%ADlico%2C%20quisiera%20hacer%20un%20pedido"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2.5 transition-all text-sm shadow-sm">
+                            <svg width="20" height="20" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>WhatsApp Basílico (+58 414-1479593)</span>
+                        </a>
+
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=Av.+Sendrea+San+Juan+de+Los+Morros+Guarico"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full bg-bone-light hover:bg-bone-deep text-basil basil-title font-bold py-3.5 px-5 rounded-xl flex items-center justify-center gap-2 transition-all text-xs border border-ink-border">
+                            <svg width="16" height="16" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+                                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                            </svg>
+                            <span>Abrir en Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa Incrustado de Av. Sendrea, San Juan de Los Morros -->
+                <div class="lg:col-span-7 bg-bone rounded-3xl p-2.5 border border-ink-border shadow-lg min-h-[360px] sm:min-h-[460px] flex flex-col">
+                    <div class="relative w-full h-full flex-1 rounded-2xl overflow-hidden bg-bone-deep">
+                        <iframe
+                            title="Mapa de Basílico en Av. Sendrea, San Juan de Los Morros, Guárico"
+                            src="https://maps.google.com/maps?q=Av.%20Sendrea%2C%20San%20Juan%20de%20Los%20Morros%202301%2C%20Guarico&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                            class="w-full h-full min-h-[360px] border-0"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER EN VERDE ALBAHACA INTENSO CON DETALLE EN ROJO ITALIANO Y BLANCO HUESO -->
+    <footer class="bg-basil-deep text-bone-light pt-14 pb-10 border-t-4 border-pomodoro">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-start pb-10 border-b border-basil">
+                <!-- Columna 1: Identidad, Lema, Enlaces y Redes -->
+                <div class="lg:col-span-6 space-y-4">
+                    <a href="#inicio" class="inline-flex items-center gap-3 group">
+                        <div class="w-10 h-10 rounded-full bg-bone-light text-basil flex items-center justify-center shrink-0">
+                            <span class="basil-title text-sm font-extrabold">B</span>
+                        </div>
+                        <span class="basil-title text-lg font-extrabold text-bone-light tracking-[0.14em]">BASÍLICO</span>
+                    </a>
+
+                    <p class="italian-motto italic text-xl font-bold text-bone-light">
+                        L'Arte della Buona Pizza!
+                    </p>
+
+                    <p class="text-xs text-bone-light/80 leading-relaxed max-w-md">
+                        Restaurante napolitano en San Juan de Los Morros: pizzas gourmet y tradicionales, detalle de pesto, atención en sala, retiro en la puerta y delivery.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-1 text-[11px] font-bold uppercase tracking-wider text-bone-light">
+                        <a href="#inicio" class="hover:text-bone-deep transition-colors">INICIO</a>
+                        <span class="text-basil-leaf">•</span>
+                        <a href="#especialidades" class="hover:text-bone-deep transition-colors">ESPECIALIDADES</a>
+                        <span class="text-basil-leaf">•</span>
+                        <a href="#resenas" class="hover:text-bone-deep transition-colors">RESEÑAS</a>
+                        <span class="text-basil-leaf">•</span>
+                        <a href="#ubicacion" class="hover:text-bone-deep transition-colors">UBICACIÓN</a>
+                    </div>
+
+                    <div class="pt-1">
+                        <a
+                            href="https://www.instagram.com/basilicolapizzeria_/?hl=es"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-basil border border-basil-leaf/40 hover:border-bone-light text-xs font-bold text-bone-light transition-all">
+                            <svg width="16" height="16" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                            <span>@basilicolapizzeria_</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Resumen de Sede, Horario y WhatsApp -->
+                <div class="lg:col-span-6 bg-basil rounded-2xl p-6 border border-basil-leaf/30 flex flex-col justify-between h-full">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-bone-light text-basil basil-title text-[9px] font-extrabold mb-2">
+                            SAN JUAN DE LOS MORROS
+                        </span>
+                        <h3 class="basil-title font-bold text-bone-light text-sm mb-1.5">BASÍLICO</h3>
+                        <p class="text-xs text-bone-light/85 leading-relaxed">
+                            WJ5R+QP7 a pocos metros del Banco Bicentenario, Av. Sendrea, San Juan de Los Morros 2301, Guárico.
+                        </p>
+                        <p class="text-xs text-bone-light/85 mt-2 leading-relaxed">
+                            Lunes a Domingos: 11:00 a.m. – 11:00 p.m. • Consumo en el lugar, retiros y delivery.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-basil-deep/60">
+                        <a
+                            id="footer-whatsapp-btn"
+                            href="https://wa.me/584141479593?text=Hola%20Bas%C3%ADlico%2C%20quisiera%20hacer%20un%20pedido"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 text-xs font-bold text-whatsapp hover:text-whatsapp-dark transition-colors">
+                            <span>WhatsApp Pedidos: +58 414-1479593</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-bone-light/75">
+                <p>© 2026 BASÍLICO. Todos los derechos reservados.</p>
+                <p class="basil-subtitle text-[10px] text-bone-light/80">L'ARTE DELLA BUONA PIZZA! • GUÁRICO</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS: ENLACES DE WHATSAPP Y MENÚ MÓVIL -->
+    <script>
+        const pedidoMsg = encodeURIComponent('Hola Basílico, quisiera hacer un pedido o consulta');
+        ['nav-whatsapp-btn', 'mobile-whatsapp-btn', 'hero-whatsapp-btn', 'location-whatsapp-btn', 'footer-whatsapp-btn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.href = `https://wa.me/${WHATSAPP_BASILICO}?text=${pedidoMsg}`;
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
